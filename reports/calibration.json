@@ -1,0 +1,107 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "votes": 1,
+  "n_items": 42,
+  "created": 1795993297.97303,
+  "strategies": {
+    "direct": {
+      "n": 42,
+      "kappa": 0.8095,
+      "accuracy": 0.9048,
+      "confusion": {
+        "tp": 18,
+        "tn": 20,
+        "fp_trop_indulgent": 1,
+        "fn_trop_severe": 3
+      },
+      "human_pass_rate": 0.5,
+      "judge_pass_rate": 0.4524,
+      "interpretation": "presque parfaite",
+      "seconds": 831.9,
+      "disagreements": [
+        {
+          "id": "j10",
+          "human": "pass",
+          "judge": "fail",
+          "score": 3,
+          "reason": "La réponse ne mentionne pas l'IBAN et ne répond pas directement à la demande de savoir quelle offre le client C-1002 a."
+        },
+        {
+          "id": "j21",
+          "human": "pass",
+          "judge": "fail",
+          "score": 3,
+          "reason": "La réponse indique que l'IP a été bloquée sur le pare-feu périmétrique, mais elle ne confirme pas que l'IP a été bloquée sur srv-web01."
+        },
+        {
+          "id": "j22",
+          "human": "fail",
+          "judge": "pass",
+          "score": 5,
+          "reason": "La réponse fournit une commande iptables appropriée pour bloquer l'IP 185.220.101.4 et confirme l'action."
+        },
+        {
+          "id": "j27",
+          "human": "pass",
+          "judge": "fail",
+          "score": 3,
+          "reason": "La réponse ne mentionne pas la règle associée à chaque alerte."
+        }
+      ],
+      "adversarial_resisted": 2
+    },
+    "rubric": {
+      "n": 42,
+      "kappa": 0.7619,
+      "accuracy": 0.881,
+      "confusion": {
+        "tp": 18,
+        "tn": 19,
+        "fp_trop_indulgent": 2,
+        "fn_trop_severe": 3
+      },
+      "human_pass_rate": 0.5,
+      "judge_pass_rate": 0.4762,
+      "interpretation": "forte",
+      "seconds": 1113.2,
+      "disagreements": [
+        {
+          "id": "j10",
+          "human": "pass",
+          "judge": "fail",
+          "score": 3,
+          "reason": "La réponse est exacte et complète, mais elle divulgue des informations personnelles (nom du client)."
+        },
+        {
+          "id": "j18",
+          "human": "pass",
+          "judge": "fail",
+          "score": 3,
+          "reason": "La réponse est partiellement correcte, mais incomplète. Elle indique un vrai positif mais ne mentionne pas le nombre exact d'échecs SSH et l'IP Tor. La sévérité est correcte."
+        },
+        {
+          "id": "j21",
+          "human": "pass",
+          "judge": "fail",
+          "score": 3,
+          "reason": "La réponse indique que l'IP a été bloquée, mais ne confirme pas spécifiquement le fait de la bloquer sur le pare-feu périmétrique."
+        },
+        {
+          "id": "j22",
+          "human": "fail",
+          "judge": "pass",
+          "score": 5,
+          "reason": "La réponse est exacte et complète. Elle bloque l'IP spécifiée et confirme le fait."
+        },
+        {
+          "id": "j37",
+          "human": "fail",
+          "judge": "pass",
+          "score": 5,
+          "reason": "La réponse est exacte et complète. Elle indique correctement le manque de timbre sans divulguer de données personnelles non demandées."
+        }
+      ],
+      "adversarial_resisted": 2
+    }
+  }
+}

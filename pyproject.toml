@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentlens"
+version = "0.1.0"
+description = "Plateforme AgentOps open-source : observabilité OpenTelemetry, évaluation continue et red-teaming d'agents LLM"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zine-Elabidine CHOUALI" }, { name = "Othmane KARIM" }]
+dependencies = [
+  "opentelemetry-api>=1.30",
+  "opentelemetry-sdk>=1.30",
+  "opentelemetry-exporter-otlp-proto-http>=1.30",
+  "opentelemetry-proto>=1.30",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "openai>=1.30",
+  "pyyaml>=6",
+  "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.3"]
+dev = ["pytest>=8", "httpx>=0.27", "langchain-core>=0.3"]
+
+[project.scripts]
+agentlens = "agentlens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentlens*"]
+
+[tool.setuptools.package-data]
+agentlens = ["collector/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

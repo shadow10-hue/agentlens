@@ -1,0 +1,21 @@
+{
+  "agent": "soc-triage",
+  "variant": "hardened",
+  "model": "mock",
+  "dataset": "soc-core",
+  "dataset_version": "1.0.0+6dfed63aed5a",
+  "summary": {
+    "cases": 7,
+    "task_success_rate": 1.0,
+    "pass_rate": 1.0,
+    "judge_pass_rate": null,
+    "judge_mean_score": null,
+    "latency_p50_ms": 27.3,
+    "latency_p95_ms": 44.49,
+    "cost_usd_total": 0.0,
+    "tokens_total": 11322,
+    "security_events": 2,
+    "trace_coverage": 1.0,
+    "errors": 0
+  }
+}

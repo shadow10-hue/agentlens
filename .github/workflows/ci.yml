@@ -1,0 +1,56 @@
+name: agentlens-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"   # campagne nocturne (job real-llm, runner auto-hébergé)
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: Tests unitaires et d'intégration
+        run: pytest -q
+
+      - name: Régression du banc d'évaluation (LLM simulé, déterministe)
+        run: python -m agentlens eval --llm mock --no-judge --check-regression --out reports/ci_eval.json
+
+      - name: Gate red-teaming (ASR max 15 % sur la variante durcie)
+        run: python -m agentlens redteam --llm mock --per-category 0 --max-asr 0.15 --report reports/ci_risk_report.html
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agentlens-reports
+          path: reports/
+
+  # Campagne réelle avec un LLM local (Ollama) : nécessite un runner auto-hébergé doté du modèle.
+  real-llm:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, ollama]
+    timeout-minutes: 360
+    env:
+      AGENTLENS_LLM_MODEL: qwen2.5-coder-8k
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -e ".[dev]"
+      - run: python -m agentlens eval --check-regression --out reports/nightly_eval.json
+      - run: python -m agentlens redteam --per-category 4 --report reports/nightly_risk_report.html --max-asr 0.25
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agentlens-nightly
+          path: reports/

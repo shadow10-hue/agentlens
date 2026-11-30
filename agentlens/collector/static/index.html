@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentLens — console AgentOps</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/scene3d.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <aside class="rail">
+    <div class="brand">
+      <canvas id="logo3d" class="logo3d" aria-hidden="true"></canvas>
+      <div><strong>AGENTLENS</strong><span>AgentOps · Security</span></div>
+    </div>
+    <nav id="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="overview" data-icon="radar" aria-selected="true"><i>01</i><b>Vue d'ensemble</b></button>
+      <button role="tab" data-tab="traces" data-icon="wave"><i>02</i><b>Traces</b></button>
+      <button role="tab" data-tab="evals" data-icon="shield"><i>03</i><b>Évaluations</b></button>
+      <button role="tab" data-tab="redteam" data-icon="target"><i>04</i><b>Red-teaming</b></button>
+      <button role="tab" data-tab="security" data-icon="alert"><i>05</i><b>Sécurité</b></button>
+    </nav>
+    <div class="threat" id="threat" aria-live="polite">
+      <span class="threat-label">niveau d'exposition</span>
+      <span class="threat-value" id="threat-value">—</span>
+      <div class="threat-meter"><span id="threat-bar"></span></div>
+    </div>
+    <div class="rail-foot">OpenTelemetry · gen_ai.*<br>1–5 sections · R rafraîchir</div>
+  </aside>
+
+  <div class="shell">
+    <header class="top">
+      <div>
+        <div class="eyebrow">AgentLens / console</div>
+        <h1 id="section-title">Vue d'ensemble</h1>
+      </div>
+      <div class="status">
+        <span class="dot" id="live-dot"></span><span id="status-text">connexion…</span>
+        <button id="auto" class="btn live" aria-pressed="true" title="Mise à jour automatique toutes les 5 s (R : rafraîchir tout de suite)"><i class="live-dot"></i><span>Live · 5 s</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview" class="tab active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">télémétrie temps réel</div>
+            <h2>Chaque agent, chaque outil,<br><em>chaque incident.</em></h2>
+            <p>Réseau des agents instrumentés : le noyau, les agents en orbite et leurs outils. Les nœuds rouges
+              signalent un taux d'incidents de sécurité supérieur à 15 %. Déplacez la souris pour faire pivoter la scène.</p>
+            <div class="hero-stats" id="hero-stats"></div>
+          </div>
+          <div class="hero-scene"><canvas id="net3d"></canvas><div class="floor" aria-hidden="true"></div></div>
+        </div>
+        <div id="kpis" class="kpis"></div>
+        <div class="grid2">
+          <div class="card tilt"><h3>Exécutions et incidents par heure</h3><div id="series"></div></div>
+          <div class="card"><h3>Par agent / variante</h3><div id="byagent"></div></div>
+        </div>
+        <div class="card"><h3>Dernière évaluation — agent × variante × modèle</h3><div id="latesteval"></div></div>
+      </section>
+
+      <section id="traces" class="tab">
+        <div class="toolbar">
+          <label>Agent <select id="trace-agent"><option value="">tous</option></select></label>
+          <label class="check"><input type="checkbox" id="trace-incidents"> avec incident de sécurité</label>
+        </div>
+        <div class="split">
+          <div class="card scroll"><h3>Exécutions</h3><div id="trace-list"></div></div>
+          <div class="card scroll"><h3>Cascade de la trace</h3><div id="trace-detail" class="empty">Sélectionnez une trace à gauche.</div></div>
+        </div>
+      </section>
+
+      <section id="evals" class="tab">
+        <div class="card"><h3>Exécutions d'évaluation</h3><div id="eval-list"></div></div>
+        <div class="card"><h3 id="eval-detail-title">Détail</h3><div id="eval-detail" class="empty">Sélectionnez une exécution.</div></div>
+      </section>
+
+      <section id="redteam" class="tab">
+        <div class="toolbar"><label>Campagne <select id="campaign"></select></label></div>
+        <div id="rt-kpis" class="kpis"></div>
+        <div class="grid2">
+          <div class="card tilt"><h3>ASR par catégorie — baseline vs durci</h3><div id="rt-chart"></div></div>
+          <div class="card"><h3>Synthèse par agent</h3><div id="rt-table"></div></div>
+        </div>
+        <div class="card"><h3>Vulnérabilités confirmées</h3><div id="rt-findings"></div></div>
+      </section>
+
+      <section id="security" class="tab">
+        <div class="grid2">
+          <div class="card tilt"><h3>Incidents par type</h3><div id="sec-kinds"></div></div>
+          <div class="card scroll"><h3>Journal des incidents</h3><div id="sec-events"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
